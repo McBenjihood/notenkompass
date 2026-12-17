@@ -1,4 +1,4 @@
-.PHONY: install db-up db-down backend frontend test test-backend test-frontend lint build docker docker-clean sonar-up sonar-down clean
+.PHONY: install db-up db-down backend frontend test test-backend test-frontend lint build docker docker-clean sonar-up sonar-down clean frontend-ci-install frontend-build sonar-analysis
 
 install:
 	cd backend && ./mvnw -B dependency:go-offline
@@ -47,3 +47,15 @@ sonar-down:
 
 clean:
 	cd backend && ./mvnw clean
+
+frontend-ci-install:
+	cd frontend && npm ci
+
+frontend-build:
+	cd frontend && npm run build
+
+sonar-analysis:
+	cd backend && ./mvnw -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+		-Dsonar.projectKey=Notenkompass \
+		-Dsonar.host.url="$$SONAR_HOST_URL" \
+		-Dsonar.token="$$SONAR_TOKEN"
