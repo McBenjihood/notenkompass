@@ -180,3 +180,26 @@ docker compose down -v
 # SonarQube stoppen (Daten bleiben erhalten)
 docker compose -f local/compose.yaml down
 ```
+
+## Makefile-Targets
+
+| Target | Beschreibung |
+|---|---|
+| `install` | Backend- und Frontend-Abhängigkeiten installieren |
+| `db-up` / `db-down` | PostgreSQL starten / stoppen |
+| `backend` / `frontend` | Backend / Frontend starten |
+| `test` | Backend- und Frontend-Tests ausführen |
+| `test-backend` / `test-frontend` | Backend- / Frontend-Tests ausführen |
+| `lint` | Frontend linten |
+| `eslint` | Frontend mit ESLint prüfen |
+| `checkstyle` | Java-Code mit Checkstyle prüfen |
+| `pmd` | Java-Code mit PMD prüfen |
+| `spotbugs` | Java-Code mit SpotBugs prüfen |
+| `build` | Backend und Frontend bauen |
+| `docker` | Backend-Docker-Image bauen |
+| `docker-clean` | Backend-Container, Compose-Services und Image entfernen |
+| `sonar-up` / `sonar-down` | SonarQube starten / stoppen |
+| `clean` | Backend-Builddateien entfernen |
+| `frontend-ci-install` | Frontend-Abhängigkeiten für CI installieren |
+| `frontend-build` | Frontend bauen |
+| `sonar-analysis` | SonarQube-Analyse ausführen |

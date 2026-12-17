@@ -1,4 +1,4 @@
-.PHONY: install db-up db-down backend frontend test test-backend test-frontend lint build docker docker-clean sonar-up sonar-down clean frontend-ci-install frontend-build sonar-analysis
+.PHONY: install db-up db-down backend frontend test test-backend test-frontend lint eslint checkstyle pmd spotbugs build docker docker-clean sonar-up sonar-down clean frontend-ci-install frontend-build sonar-analysis
 
 install:
 	cd backend && ./mvnw -B dependency:go-offline
@@ -19,13 +19,24 @@ frontend:
 test: test-backend test-frontend
 
 test-backend:
-	cd backend && ./mvnw test
+	cd backend && ./mvnw -B clean test
 
 test-frontend:
 	cd frontend && npm test -- --watch=false
 
 lint:
 	cd frontend && npm run lint
+
+eslint: lint
+
+checkstyle:
+	cd backend && ./mvnw -B checkstyle:check
+
+pmd:
+	cd backend && ./mvnw -B pmd:check
+
+spotbugs:
+	cd backend && ./mvnw -B spotbugs:check
 
 build:
 	cd backend && ./mvnw clean package
