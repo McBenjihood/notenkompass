@@ -1,9 +1,19 @@
-# IntelliJ Files
-.idea
+# IntelliJ / IDE Files
+.idea/
+*.iml
 
-#Build Output
+# Build Output & Dependencies
 target/
 node_modules/
+dist/
+.angular/
+coverage/
 
-#Env
+# Env & Logs
 .env
+.env.local
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
