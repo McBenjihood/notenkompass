@@ -1,2 +1,9 @@
 # IntelliJ Files
 .idea
+
+#Build Output
+target/
+node_modules/
+
+#Env
+.env
